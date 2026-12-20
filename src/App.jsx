@@ -5,15 +5,32 @@ import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/auth/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+
+import Checking from "./pages/bank/Checking";
 function App() {
   return (
     <div>
-      <Navbar/>
+      <Navbar />
       <Routes>
+        <Route
+          path="/checkings"
+          element={
+            <ProtectedRoute>
+              <Checking />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/" element={<Homepage />} />
         <Route path="/sign-up" element={<SignupPage />} />
         <Route path="/sign-in" element={<SignInPage />} />
-        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </div>
   );
