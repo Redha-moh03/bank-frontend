@@ -23,8 +23,8 @@ function checking() {
       <h1>Checking account</h1>
       {account ? (
         <>
-          {account.iban}
-          {account.balance}
+          <p>{account.iban}</p>
+          <p>{account.balance}</p>
         </>
       ) : null}
       <p>{error}</p>
