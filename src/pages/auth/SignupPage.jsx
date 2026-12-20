@@ -7,35 +7,35 @@ function Signup() {
   const [error, setError] = useState("");
   const [formData, setFormData] = useState({
     username: "",
+    cpr: "",
+    email: "",
     password: "",
     passwordConf: "",
   });
-  const [ submitting, setSubmitting ] = useState(false)
+  const [submitting, setSubmitting] = useState(false);
 
-  const { username, password, passwordConf } = formData;
+  const { username, password, passwordConf, email, cpr } = formData;
 
-  function handleChange(event){
+  function handleChange(event) {
     setError("");
     setFormData({ ...formData, [event.target.name]: event.target.value });
-
   }
 
-
-  async function handleSubmit(event){
+  async function handleSubmit(event) {
     event.preventDefault();
     try {
-      setSubmitting(true)
+      setSubmitting(true);
       await signUp(formData);
-      navigate('/sign-in')
+      navigate("/sign-in");
     } catch (err) {
       setError(err.response.data.message);
-      setSubmitting(false)
+      setSubmitting(false);
     }
   }
 
-  function isFormInvalid(){
-    return !(username && password && password === passwordConf);
-  };
+  function isFormInvalid() {
+    return !(username && cpr && email && password && password === passwordConf);
+  }
 
   return (
     <main>
@@ -49,6 +49,28 @@ function Signup() {
             id="username"
             value={username}
             name="username"
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div>
+          <label htmlFor="cpr">CPR:</label>
+          <input
+            type="text"
+            id="cpr"
+            value={cpr}
+            name="cpr"
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div>
+          <label htmlFor="email">email:</label>
+          <input
+            type="text"
+            id="email"
+            value={email}
+            name="email"
             onChange={handleChange}
             required
           />
@@ -76,7 +98,9 @@ function Signup() {
           />
         </div>
         <div>
-          <button disabled={isFormInvalid() || submitting}>{submitting ? 'Signing up...' : 'Sign Up'}</button>
+          <button disabled={isFormInvalid() || submitting}>
+            {submitting ? "Signing up..." : "Sign Up"}
+          </button>
           <button onClick={() => navigate("/")}>Cancel</button>
         </div>
       </form>
