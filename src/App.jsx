@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import Checking from "./pages/bank/Checking";
+import Savings from "./pages/bank/Savings";
 function App() {
   return (
     <div>
@@ -17,6 +18,14 @@ function App() {
           element={
             <ProtectedRoute>
               <Checking />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/savings"
+          element={
+            <ProtectedRoute>
+              <Savings />
             </ProtectedRoute>
           }
         />

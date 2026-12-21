@@ -11,7 +11,7 @@ async function getCheckingAccount() {
 }
 
 async function sendMoney(form) {
-    const response = await api.post("/transfers", form);
+    const response = await api.put("/transfers/checkings", form);
 }
 
 async function getMyTransfers() {
@@ -22,10 +22,33 @@ async function deleteaccount() {
     await api.delete("/checkings")
 }
 
+async function createSavingsAccount() {
+    const response = await api.post('/savings')
+    return response.data
+}
+
+async function getSavingsAccount() {
+    const response = await api.get('/savings/details')
+    return response.data
+}
+
+async function sendSavingsMoney(form) {
+    const response = await api.put("/transfers/savings", form);
+}
+
+async function deleteSavingsaccount() {
+    await api.delete("/savings")
+}
+
+
 export {
     createCheckingAccount,
     getCheckingAccount,
     sendMoney,
     getMyTransfers,
-    deleteaccount
+    deleteaccount,
+    createSavingsAccount,
+    deleteSavingsaccount,
+    getSavingsAccount,
+    sendSavingsMoney
 }

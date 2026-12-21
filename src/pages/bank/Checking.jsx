@@ -32,7 +32,7 @@ function Checking() {
     try {
       await sendMoney(formData);
       setFormData({
-        iban: "",
+        userIban: "",
         amount: "",
       });
       await loadAccount();
@@ -59,7 +59,7 @@ function Checking() {
   async function deleteChecking() {
     try {
       await deleteaccount();
-      Checking();
+      loadAccount();
     } catch (err) {
       setError(err?.response?.data?.message);
     }
