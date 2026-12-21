@@ -10,7 +10,18 @@ async function getCheckingAccount() {
     return response.data
 }
 
+async function sendMoney(form) {
+    const response = await api.post("/transfers", form);
+}
+
+async function getMyTransfers() {
+    const response = await api.get("/transfers");
+    return response.data;
+}
+
 export {
     createCheckingAccount,
-    getCheckingAccount
+    getCheckingAccount,
+    sendMoney,
+    getMyTransfers
 }
