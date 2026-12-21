@@ -4,6 +4,7 @@ import {
   createCheckingAccount,
   sendMoney,
   getMyTransfers,
+  deleteaccount,
 } from "../../services/bankServices";
 
 function Checking() {
@@ -39,13 +40,14 @@ function Checking() {
       setError(err?.response?.data?.message);
     }
   }
-  async function handleOpen() {
+  async function handleOpen(event) {
     setError(null);
+    event.preventDefault();
     try {
       await createCheckingAccount();
       await loadAccount();
     } catch (err) {
-      setError(err?.response?.data?.message || "Could not open account");
+      setError(err?.response?.data?.message);
     }
   }
   useEffect(() => {
@@ -53,6 +55,14 @@ function Checking() {
   }, []);
   function handleChange(event) {
     setFormData({ ...formData, [event.target.name]: event.target.value });
+  }
+  async function deleteChecking() {
+    try {
+      await deleteaccount();
+      Checking();
+    } catch (err) {
+      setError(err?.response?.data?.message);
+    }
   }
   return (
     <div>
@@ -77,6 +87,7 @@ function Checking() {
             <div>IBAN</div>
             <span>{account.iban}</span>
           </div>
+          <button onClick={deleteChecking}>Delete your Account</button>
         </div>
       ) : null}
       {account ? (

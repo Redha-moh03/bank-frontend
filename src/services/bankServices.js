@@ -18,10 +18,14 @@ async function getMyTransfers() {
     const response = await api.get("/transfers");
     return response.data;
 }
+async function deleteaccount() {
+    await api.delete("/checkings")
+}
 
 export {
     createCheckingAccount,
     getCheckingAccount,
     sendMoney,
-    getMyTransfers
+    getMyTransfers,
+    deleteaccount
 }
