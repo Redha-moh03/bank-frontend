@@ -94,7 +94,7 @@ function Checking() {
         <>
           <div>
             <h3>Send money</h3>
-            <p>Transfer to any bank checking account using its IBAN.</p>
+            <p>Transfer to any bank account using its IBAN.</p>
             <form onSubmit={handleSend}>
               <div>
                 <label htmlFor="userIban">Recipient IBAN</label>

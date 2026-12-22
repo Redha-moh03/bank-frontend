@@ -67,13 +67,13 @@ function Savings() {
   return (
     <div>
       <div>
-        <h1>Checking account</h1>
+        <h1>savings account</h1>
       </div>
       {loaded && !account ? (
         <div>
-          <h3>You don't have a checking account yet</h3>
+          <h3>You don't have a savings account yet</h3>
           <p>Open one to hold your money, get cards and start saving.</p>
-          <button onClick={handleOpen}>Open checking account</button>
+          <button onClick={handleOpen}>Open savings account</button>
         </div>
       ) : null}
       {account ? (
@@ -94,7 +94,7 @@ function Savings() {
         <>
           <div>
             <h3>Send money</h3>
-            <p>Transfer to any bank checking account using its IBAN.</p>
+            <p>Transfer to any bank account using its IBAN.</p>
             <form onSubmit={handleSend}>
               <div>
                 <label htmlFor="userIban">Recipient IBAN</label>
