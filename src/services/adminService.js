@@ -62,7 +62,49 @@ const sumCheckings = async () => {
 
 const sumSavings = async () => {
   const response = await api.get("/admins/stat/savings");
+  return response.data;
 };
+
+const suspendUser = async (userId, suspended) => {
+  const response = await api.put(`/admins/user/${userId}/suspend`, { suspended })
+  return response.data
+}
+
+const createCard = async (userId, formData) => {
+  const response = await api.post(`/admins/card/${userId}`, formData)
+  return response.data
+}
+
+const getAllCards = async () => {
+  const response = await api.get("/admins/card")
+  return response.data
+}
+
+const updateCardStatus = async (cardId, formData) => {
+  const response = await api.put(`/admins/card/${cardId}/status`, formData)
+  return response.data
+}
+
+const creditStats = async () => {
+  const response = await api.get("/admins/stat/credit")
+  return response.data
+}
+
+const createPrize = async (formData) => {
+  const response = await api.post("/admins/prize", formData)
+  return response.data
+}
+
+const getPrizes = async () => {
+  const response = await api.get("/admins/prize")
+  return response.data
+}
+
+const drawPrize = async (prizeId) => {
+  const response = await api.put(`/admins/prize/${prizeId}/draw`)
+  return response.data
+}
+
 export {
   signUp,
   createChecking,
@@ -73,4 +115,14 @@ export {
   deleteSavings,
   addMoney,
   getAllTransations,
+  sumCheckings,
+  sumSavings,
+  suspendUser,
+  createCard,
+  getAllCards,
+  updateCardStatus,
+  creditStats,
+  createPrize,
+  getPrizes,
+  drawPrize,
 };

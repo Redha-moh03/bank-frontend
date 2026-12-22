@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { getAllUsers, signUp } from "../../services/adminService";
+import { getAllUsers, signUp, addMoney } from "../../services/adminService";
 
 const AllUserList = () => {
   const navigate = useNavigate();
@@ -15,6 +15,22 @@ const AllUserList = () => {
   const [submitting, setSubmitting] = useState(false);
   const [users, setUsers] = useState([]);
 
+  const [money, setMoney] = useState({ userIban: "", amount: "" });
+  const [message, setMessage] = useState("");
+
+  async function handleTransfer(event) {
+    event.preventDefault();
+    setError("");
+    setMessage("");
+    try {
+      await addMoney(money);
+      setMoney({ userIban: "", amount: "" });
+      setMessage("Money sent");
+    } catch (err) {
+      setError(err?.response?.data?.message);
+    }
+  }
+
   const { username, password, passwordConf, email, cpr } = formData;
 
   function handleChange(event) {
@@ -27,7 +43,15 @@ const AllUserList = () => {
     try {
       setSubmitting(true);
       await signUp(formData);
-      navigate("/admins");
+      setFormData({
+        username: "",
+        cpr: "",
+        email: "",
+        password: "",
+        passwordConf: "",
+      });
+      setSubmitting(false);
+      await loadData();
     } catch (err) {
       setError(err.response.data.message);
       setSubmitting(false);
@@ -37,8 +61,6 @@ const AllUserList = () => {
   const loadData = async () => {
     try {
       const response = await getAllUsers();
-      console.log(response);
-
       setUsers(response);
     } catch (err) {
       setError(err.response.data.message);
@@ -121,12 +143,33 @@ const AllUserList = () => {
         </div>
       </form>
 
+      <h2>Transfer money</h2>
+      <p>{message}</p>
+      <form onSubmit={handleTransfer}>
+        <input
+          placeholder="Recipient IBAN"
+          value={money.userIban}
+          onChange={handleChange}
+          required
+        />
+        <input
+          type="number"
+          min="0.1"
+          step="any"
+          placeholder="Amount in BD"
+          value={money.amount}
+          onChange={handleChange}
+          required
+        />
+        <button>Send money</button>
+      </form>
+
       <h2>Users List</h2>
       {users.length > 0
-        ? users.map((user) => (
-            <div key={user._id}>
-              <p>Name: {user.username}</p>
-              <Link to={`/admins/${user._id}`}>User Details</Link>
+        ? users.map((Oneuser) => (
+            <div key={Oneuser._id}>
+              <p>Name: {Oneuser.username}</p>
+              <Link to={`/admins/${Oneuser._id}`}>User Details</Link>
             </div>
           ))
         : null}
