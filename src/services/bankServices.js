@@ -41,7 +41,25 @@ async function deleteSavingsaccount() {
 }
 
 
+async function getMyCards() {
+    const response = await api.get('/cards')
+    return response.data
+}
+
+async function requestCreditCard() {
+    const response = await api.post('/cards/credit')
+    return response.data
+}
+
+async function getPrizeInfo() {
+    const response = await api.get('/prizes')
+    return response.data
+}
+
 export {
+    getMyCards,
+    requestCreditCard,
+    getPrizeInfo,
     createCheckingAccount,
     getCheckingAccount,
     sendMoney,
