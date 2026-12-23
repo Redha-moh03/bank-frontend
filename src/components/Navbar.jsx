@@ -14,6 +14,7 @@ function Navbar() {
               <Link to="/admins">Users</Link>
               <Link to="/admins/statistics">Statistics</Link>
               <Link to="/admins/prizes">Prizes</Link>
+              <Link to="/admins/transfers">Transfers</Link>
             </>
           ) : (
             <>
