@@ -6,7 +6,6 @@ function Prizes() {
   const [prizes, setPrizes] = useState([]);
   const [prize, setPrize] = useState("");
 
-  // get all the prizes from the backend
   async function loadPrizes() {
     try {
       const response = await getPrizes();
@@ -20,12 +19,10 @@ function Prizes() {
     loadPrizes();
   }, []);
 
-  // save what the admin types
   function handleChange(event) {
     setPrize(event.target.value);
   }
 
-  // create a new prize
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");
@@ -38,7 +35,6 @@ function Prizes() {
     }
   }
 
-  // draw the winner of one prize
   async function handleDraw(prizeId) {
     setError("");
     try {
