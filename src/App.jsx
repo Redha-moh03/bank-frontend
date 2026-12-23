@@ -13,6 +13,7 @@ import UserDetails from "./pages/admin/UserDetails";
 import Cards from "./pages/bank/Cards";
 import Statistics from "./pages/admin/Statistics";
 import Prizes from "./pages/admin/Prizes";
+import AccountPage from "./pages/auth/AccountPage";
 function App() {
   return (
     <div>
@@ -83,6 +84,14 @@ function App() {
           element={
             <ProtectedRoute>
               <Prizes />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/account"
+          element={
+            <ProtectedRoute>
+              <AccountPage />
             </ProtectedRoute>
           }
         />

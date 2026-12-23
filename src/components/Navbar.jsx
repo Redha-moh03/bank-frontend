@@ -22,6 +22,7 @@ function Navbar() {
               <Link to="/cards">Cards</Link>
             </>
           )}
+          <Link to="/account">My account</Link>
           <button onClick={logout}>Sign Out</button>
         </>
       ) : (
