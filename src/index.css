@@ -1,36 +1,21 @@
 @import url("https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap");
 
 :root {
-  color-scheme: light dark;
-  --pearl: #eef4f3;
+  color-scheme: light;
+  --pearl: #f5f9fc;
   --surface: #ffffff;
-  --ink: #08262e;
-  --muted: #557078;
-  --line: #d3e2e0;
-  --sea: #063b46;
-  --sea-deep: #03222b;
-  --lagoon: #0b7a75;
-  --lagoon-hover: #096660;
-  --foam: #a8e6dc;
+  --ink: #1c2b3a;
+  --muted: #5b6b7c;
+  --line: #dfe8ef;
+  --sea: #e2f5f2;
+  --sea-deep: #edf5ff;
+  --lagoon: #0f7f78;
+  --lagoon-hover: #0b6b65;
+  --foam: #0b6b65;
   --red: #c8102e;
   --danger: #b00e29;
   --radius: 14px;
-  --lift: 0 18px 40px -24px rgb(6 59 70 / 0.45);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --pearl: #041a21;
-    --surface: #0a2a33;
-    --ink: #e8f5f3;
-    --muted: #93b3b6;
-    --line: #18434d;
-    --sea: #0a4a57;
-    --sea-deep: #062c36;
-    --lagoon: #12807a;
-    --lagoon-hover: #17938c;
-    --danger: #ff8a9b;
-    --lift: 0 18px 40px -24px rgb(0 0 0 / 0.8);
-  }
+  --lift: 0 10px 30px -20px rgb(30 70 110 / 0.35);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -52,7 +37,6 @@ p { margin: 0 0 0.75rem; }
 p:empty { display: none; }
 ::selection { background: var(--foam); color: #03222b; }
 
-/* ───────── Navigation: flag-edged bar ───────── */
 nav {
   position: relative;
   display: flex;
@@ -84,14 +68,12 @@ nav a:first-child { font-weight: 700; margin-right: auto; }
 nav a:hover { background: rgb(255 255 255 / 0.18); }
 nav button { margin-left: 0.5rem; }
 
-/* ───────── Page column ───────── */
 #root > div > :not(nav) {
   width: min(100% - 2rem, 760px);
   margin-inline: auto;
 }
 #root > div > :last-child { margin-bottom: 5rem; }
 
-/* ───────── Controls ───────── */
 input {
   width: 100%;
   min-width: 0;
@@ -126,7 +108,6 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 nav button { background: #fff; color: #9d0c24; }
 nav button:hover:not(:disabled) { background: #ffe5e9; }
 
-/* ───────── Messages ───────── */
 .error { color: var(--danger); font-weight: 500; }
 p.error,
 [class] + form + h2 + p {
@@ -135,10 +116,8 @@ p.error,
   border: 1.5px solid currentColor;
 }
 [class] + form + h2 + p { color: var(--lagoon); }
-/* full-page loading and load errors */
 #root > div > p { padding: 1rem 1.25rem; background: var(--surface); border-radius: var(--radius); text-align: center; }
 
-/* ───────── Homepage ───────── */
 #root > div > div:not(:has(*)),
 #root > div > div:has(> h1:only-child) {
   padding: clamp(3rem, 10vw, 6rem) clamp(1.5rem, 6vw, 3.5rem);
@@ -152,10 +131,8 @@ p.error,
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-/* Dashboard greeting */
 #root > div > div:has(> h1:only-child) h1 { margin: 0; font-size: inherit; }
 
-/* ───────── Forms ───────── */
 form:has(> div), 
 form:has(> input),
 div:has(> form):has(> h3) {
@@ -168,27 +145,22 @@ div:has(> form):has(> h3) {
 form > div { margin-bottom: 1.1rem; }
 form > div:last-child { margin-bottom: 0; }
 
-/* Sign in / sign up */
 main { max-width: 440px !important; }
 main h1 { text-align: center; }
 
-/* Submit + Cancel pairs */
 form > div:last-child:has(> button + button) { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
 form > div:last-child > button:first-of-type { flex: 1; }
 button + button { background: transparent; color: var(--ink); border-color: var(--line); }
 button + button:hover:not(:disabled) { background: var(--pearl); }
 
-/* One-line forms: money transfer, new prize */
 form:has(> input) { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 form > input { flex: 1 1 200px; width: auto; }
 
-/* Send money inside bank pages */
 div:has(> form):has(> h3) { margin-top: 1.5rem; }
 div:has(> h3) > p { color: var(--muted); }
 div:has(> h3) > form { padding: 0; border: 0; box-shadow: none; background: none; margin-top: 1rem; }
 form > div:has(> input + button) > button { width: 100%; margin-top: 1.1rem; }
 
-/* ───────── Account balance panel ───────── */
 div:has(> div > small) {
   position: relative;
   overflow: hidden;
@@ -231,7 +203,6 @@ div:has(> div > small) > p { margin-bottom: 0.5rem; }
 div:has(> div > small) > button { margin-top: 0.75rem; background: transparent; border-color: rgb(255 255 255 / 0.4); }
 div:has(> div > small) > button:hover:not(:disabled) { background: var(--red); border-color: var(--red); }
 
-/* "No account yet" */
 div:has(> h3 + p + button) {
   text-align: center;
   padding: 3rem 1.5rem;
@@ -240,7 +211,6 @@ div:has(> h3 + p + button) {
   background: var(--surface);
 }
 
-/* Bank page errors and loading (these have no class) */
 div:has(> div:first-child > h1) > p:not(h2 + p) {
   margin-top: 1rem;
   padding: 0.75rem 1rem;
@@ -251,41 +221,12 @@ div:has(> div:first-child > h1) > p:not(h2 + p) {
 }
 div:has(> div:first-child > h1) > div:first-child + p:last-child { color: var(--muted); text-align: center; }
 
-/* ───────── Transfer history ───────── */
 ul { padding: 0; margin: 0; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 ul > div { padding: 0.9rem 1.25rem; overflow-wrap: anywhere; }
 ul > div + div { border-top: 1px solid var(--line); }
 ul br + span { font-weight: 600; font-size: 1.15rem; }
 h2 + p { color: var(--muted); }
 
-/* ───────── My cards: real card shapes ───────── */
-h1 + .error ~ div:has(> h3):not(:has(button, form, input)) {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  vertical-align: top;
-  width: min(100%, 360px);
-  aspect-ratio: 1.586;
-  margin: 0 1rem 1rem 0;
-  padding: 1.5rem;
-  border-radius: 18px;
-  color: #fff;
-  background:
-    linear-gradient(115deg, transparent 55%, rgb(255 255 255 / 0.1) 55% 70%, transparent 70%),
-    linear-gradient(145deg, var(--sea), var(--sea-deep));
-  box-shadow: var(--lift);
-}
-h1 + .error ~ div:has(> h3 + p + p):not(:has(button)) {
-  background:
-    linear-gradient(115deg, transparent 55%, rgb(255 255 255 / 0.1) 55% 70%, transparent 70%),
-    linear-gradient(145deg, #c8102e, #6d0719);
-}
-h1 + .error ~ div > h3::first-letter { text-transform: uppercase; }
-h1 + .error ~ div > h3 { margin-bottom: auto; }
-h1 + .error ~ div:has(> h3):not(:has(button, form, input)) > p { margin: 0.25rem 0 0; color: #fff; overflow-wrap: anywhere; }
-h1 + .error ~ div + button { display: block; margin-top: 0.5rem; }
-
-/* ───────── Admin: user list ───────── */
 h2 ~ div:has(> p + a) {
   display: flex;
   align-items: center;
@@ -299,11 +240,7 @@ h2 ~ div:has(> p + a) {
 }
 h2 ~ div > p { margin: 0; overflow-wrap: anywhere; }
 h2 ~ div > a { flex-shrink: 0; color: var(--lagoon); font-weight: 500; text-underline-offset: 4px; }
-@media (prefers-color-scheme: dark) {
-  h2 ~ div > a, [class] + form + h2 + p { color: var(--foam); }
-}
 
-/* ───────── Admin: statistics, prizes, user details ───────── */
 h1 + .error + h2 ~ p,
 h1 + .error + form ~ p,
 h1 + .error + p ~ p {
@@ -319,7 +256,6 @@ h1 + .error + h2 ~ p { font-size: 1.15rem; }
 p > button { margin-left: 0.75rem; padding: 0.4rem 0.9rem; font-size: 0.85rem; }
 h1 + .error + form ~ p > span { color: var(--muted); }
 
-/* rows with input + button: card approvals, credit limit */
 div:has(> input + button):not(form > div) {
   display: flex;
   flex-wrap: wrap;
@@ -335,7 +271,6 @@ div:has(> input + button):not(form > div) > span { font-weight: 600; margin-righ
 div:has(> input + button):not(form > div) > input { flex: 1 1 160px; width: auto; }
 h1 + .error + p ~ button { margin: 0 0.5rem 0.6rem 0; }
 
-/* ───────── Small screens & motion ───────── */
 @media (max-width: 560px) {
   nav { justify-content: flex-start; }
   nav a:first-child { flex-basis: 100%; }
@@ -344,3 +279,24 @@ h1 + .error + p ~ button { margin: 0 0.5rem 0.6rem 0; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+::selection { background: #bfeae4; color: var(--ink); }
+nav { background: var(--surface); box-shadow: var(--lift); margin-bottom: 2.5rem; }
+nav::after { height: 3px; clip-path: none; }
+nav a { color: var(--ink); }
+nav a:first-child { color: var(--red); }
+nav a:hover { background: var(--sea); }
+nav button { background: var(--sea); color: var(--foam); }
+nav button:hover:not(:disabled) { background: #cdeee9; }
+input { background: var(--surface); }
+#root > div > div:not(:has(*)),
+#root > div > div:has(> h1:only-child),
+div:has(> div > small) { color: var(--ink); border: 1px solid var(--line); }
+div:has(> div > small) > div:nth-child(3) { border-top-color: var(--line); }
+div:has(> div > small) > button { color: var(--danger); border-color: var(--danger); }
+div:has(> div > small) > button:hover:not(:disabled) { color: #fff; }
+h1 + .error ~ div:has(> h3) { max-width: 360px; margin-bottom: 1rem; padding: 1.5rem; text-align: left; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--lift); background: linear-gradient(135deg, #d9f3ef, #e6f0ff); overflow-wrap: anywhere; }
+h1 + .error ~ div:has(> h3 + p + p) { background: linear-gradient(135deg, #ffe6ea, #fff3e4); }
+h1 + .error ~ div > h3::first-letter { text-transform: uppercase; }
+h1 + .error ~ div + button { margin-right: 0.75rem; }
+h1 + .error ~ div:has(> h3) > button { margin-top: 0.5rem; background: var(--surface); color: var(--danger); border-color: var(--line); }
+h1 + .error ~ div:has(> h3) > button:hover:not(:disabled) { background: #ffeef1; }
