@@ -10,6 +10,8 @@ import Checking from "./pages/bank/Checking";
 import Savings from "./pages/bank/Savings";
 import AllUserList from "./pages/admin/AllUserList";
 import UserDetails from "./pages/admin/UserDetails";
+import Cards from "./pages/bank/Cards";
+import Statistics from "./pages/admin/Statistics";
 function App() {
   return (
     <div>
@@ -56,6 +58,22 @@ function App() {
           element={
             <ProtectedRoute>
               <UserDetails />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/cards"
+          element={
+            <ProtectedRoute>
+              <Cards />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admins/statistics"
+          element={
+            <ProtectedRoute>
+              <Statistics />
             </ProtectedRoute>
           }
         />
