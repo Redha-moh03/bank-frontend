@@ -9,6 +9,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Checking from "./pages/bank/Checking";
 import Savings from "./pages/bank/Savings";
 import AllUserList from "./pages/admin/AllUserList";
+import UserDetails from "./pages/admin/UserDetails";
 function App() {
   return (
     <div>
@@ -47,6 +48,14 @@ function App() {
           element={
             <ProtectedRoute>
               <AllUserList />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admins/:userId"
+          element={
+            <ProtectedRoute>
+              <UserDetails />
             </ProtectedRoute>
           }
         />

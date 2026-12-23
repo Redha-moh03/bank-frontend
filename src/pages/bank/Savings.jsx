@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import {
   getSavingsAccount,
+  getPrizeInfo,
   createSavingsAccount,
   sendSavingsMoney,
   getMyTransfers,
@@ -16,11 +17,13 @@ function Savings() {
     userIban: "",
     amount: "",
   });
+  const [draw, setDraw] = useState({ entries: 0, prizes: [] });
   async function loadAccount() {
     try {
       const response = await getSavingsAccount();
       setAccount(response);
       setLoaded(true);
+      setDraw(await getPrizeInfo());
       if (response) setTransfers(await getMyTransfers());
     } catch (err) {
       setError(err?.response?.data?.message);
@@ -87,6 +90,15 @@ function Savings() {
             <div>IBAN</div>
             <span>{account.iban}</span>
           </div>
+          <p>Your prize draw entries: {draw.entries} (1 for every 10 BD)</p>
+          {draw.prizes.map((onePrize) => (
+            <p key={onePrize._id}>
+              {onePrize.prize} BD prize:{" "}
+              {onePrize.drawnAt
+                ? `won by ${onePrize.winner?.username ?? "a removed user"}`
+                : "not drawn yet"}
+            </p>
+          ))}
           <button onClick={deleteChecking}>Delete your Account</button>
         </div>
       ) : null}
