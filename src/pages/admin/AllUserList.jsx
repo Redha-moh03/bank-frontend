@@ -38,6 +38,11 @@ const AllUserList = () => {
     setFormData({ ...formData, [event.target.name]: event.target.value });
   }
 
+  function handleChangeMoney(event) {
+    setError("");
+    setMoney({ ...money, [event.target.name]: event.target.value });
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
     try {
@@ -149,7 +154,9 @@ const AllUserList = () => {
         <input
           placeholder="Recipient IBAN"
           value={money.userIban}
-          onChange={handleChange}
+          name="userIban"
+          id="userIban"
+          onChange={handleChangeMoney}
           required
         />
         <input
@@ -158,7 +165,9 @@ const AllUserList = () => {
           step="any"
           placeholder="Amount in BD"
           value={money.amount}
-          onChange={handleChange}
+          onChange={handleChangeMoney}
+          name="amount"
+          id="amount"
           required
         />
         <button>Send money</button>

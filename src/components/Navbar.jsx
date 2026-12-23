@@ -9,8 +9,19 @@ function Navbar() {
       {user ? (
         <>
           <Link to="/dashboard">Dashboard</Link>
-          <Link to="/savings">Savings</Link>
-          <Link to="/checkings">Checking</Link>
+          {user.role === "admin" ? (
+            <>
+              <Link to="/admins">Users</Link>
+              <Link to="/admins/statistics">Statistics</Link>
+              <Link to="/admins/prizes">Prizes</Link>
+            </>
+          ) : (
+            <>
+              <Link to="/savings">Savings</Link>
+              <Link to="/checkings">Checking</Link>
+              <Link to="/cards">Cards</Link>
+            </>
+          )}
           <button onClick={logout}>Sign Out</button>
         </>
       ) : (

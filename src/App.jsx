@@ -12,6 +12,7 @@ import AllUserList from "./pages/admin/AllUserList";
 import UserDetails from "./pages/admin/UserDetails";
 import Cards from "./pages/bank/Cards";
 import Statistics from "./pages/admin/Statistics";
+import Prizes from "./pages/admin/Prizes";
 function App() {
   return (
     <div>
@@ -74,6 +75,14 @@ function App() {
           element={
             <ProtectedRoute>
               <Statistics />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admins/prizes"
+          element={
+            <ProtectedRoute>
+              <Prizes />
             </ProtectedRoute>
           }
         />
