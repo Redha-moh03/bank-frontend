@@ -1,12 +1,19 @@
 import { useState, useEffect } from "react";
-import { getMyCards, requestCreditCard } from "../../services/bankServices";
+import {
+  getMyCards,
+  requestCreditCard,
+  createDebit,
+  deleteCard,
+} from "../../services/bankServices";
 
 function Cards() {
   const [error, setError] = useState(null);
   const [cards, setCards] = useState([]);
+
   async function loadCards() {
     try {
-      setCards(await getMyCards());
+      const response = await getMyCards();
+      setCards(response);
     } catch (err) {
       setError(err?.response?.data?.message);
     }
@@ -20,6 +27,24 @@ function Cards() {
       setError(err?.response?.data?.message);
     }
   }
+  async function handleDebit() {
+    setError(null);
+    try {
+      await createDebit();
+      await loadCards();
+    } catch (err) {
+      setError(err?.response?.data?.message);
+    }
+  }
+  async function handleDelete(event) {
+    setError(null);
+    try {
+      await deleteCard(event.target.value);
+      await loadCards();
+    } catch (err) {
+      setError(err?.response?.data?.message);
+    }
+  }
   useEffect(() => {
     loadCards();
   }, []);
@@ -27,17 +52,25 @@ function Cards() {
     <div>
       <h1>My cards</h1>
       <p className="error">{error}</p>
-      {cards.map((card) => (
-        <div key={card._id}>
+      {cards.map((oneCard) => (
+        <div key={oneCard._id}>
           <h3>
-            {card.type} card ({card.status})
+            {oneCard.type} card ({oneCard.status})
           </h3>
           <p>
-            {card.cardNumber} expires {card.expiry}
+            {oneCard.cardNumber} expires {oneCard.expiry}
           </p>
-          {card.type === "credit" ? <p>Limit: {card.limit} BD</p> : null}
+          {oneCard.type === "credit" ? <p>Limit: {oneCard.limit} BD</p> : null}
+          {oneCard.status !== "suspended" ? (
+            <button value={oneCard._id} onClick={handleDelete}>
+              Delete card
+            </button>
+          ) : null}
         </div>
       ))}
+      {!cards.some((card) => card.type === "debit") ? (
+        <button onClick={handleDebit}>Create debit card</button>
+      ) : null}
       {!cards.some((card) => card.type === "credit") ? (
         <button onClick={handleRequest}>Request credit card</button>
       ) : null}

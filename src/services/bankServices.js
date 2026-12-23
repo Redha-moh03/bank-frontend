@@ -56,6 +56,15 @@ async function getPrizeInfo() {
     return response.data
 }
 
+async function deleteCard(cardId) {
+    await api.delete(`/cards/${cardId}`)
+}
+
+async function createDebit() {
+    const response = await api.post('/cards/debit')
+    return response.data
+}
+
 export {
     getMyCards,
     requestCreditCard,
@@ -68,5 +77,7 @@ export {
     createSavingsAccount,
     deleteSavingsaccount,
     getSavingsAccount,
-    sendSavingsMoney
+    sendSavingsMoney,
+    deleteCard,
+    createDebit
 }
