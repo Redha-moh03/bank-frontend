@@ -14,17 +14,17 @@ A React app for the Bank API. Users sign up or sign in, open checking and saving
 
 ### Home Page
 
-![homepage](Home.jpg)
+![homepage](Home.png)
 
 ### Feature Page
 
-![Cards page](Cards.jpg)
+![Cards page](Cards.png)
 
 ### Other pages
 
-![profile page](profile.jpg)
+![profile page](profile.png)
 
-![Cards page](Cards.jpg)
+![Cards page](Cards.png)
 
 ## Technologies Used
 
