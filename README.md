@@ -6,23 +6,25 @@ A React app for the Bank API. Users sign up or sign in, open checking and saving
 
 ## Live Application
 
-- **Frontend:** Deployed frontend
-- **Backend API:** Deployed Backend
+- **Backend API:** https://bank-backend-o2jp.onrender.com
+- **Frontend Application:** https://bank-frontend-peir.netlify.app
 - **Backend Repository:** https://github.com/redha-moh03/bank-backend
 
 ## Screenshots
 
 ### Home Page
 
-_Add screenshot_
+![homepage](Home.jpg)
 
 ### Feature Page
 
-_Add screenshot_
+![Cards page](Cards.jpg)
 
 ### Other pages
 
-_Add screenshots_
+![profile page](profile.jpg)
+
+![Cards page](Cards.jpg)
 
 ## Technologies Used
 
@@ -135,13 +137,6 @@ http://localhost:5173
 
 - A not-found page
 - Search and filtering
-
-## Team Members
-
-| Name  | GitHub                                        |
-| ----- | --------------------------------------------- |
-| Redha | [Redha-moh03](https://github.com/redha-moh03) |
-|  |
 
 ## Credits
 
